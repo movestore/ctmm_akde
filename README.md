@@ -9,7 +9,7 @@ GitHub repository: https://github.com/movestore/ctmm_akde
 </p>
 
 ## Description
-Estimate the home ranges of a set of tracked animals using autocorrelated kernel density
+Estimate the range distributions (home ranges) of a set of tracked animals using autocorrelated kernel density
 estimation (AKDE) at one or more isopleth levels.
 
 ## Documentation
