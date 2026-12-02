@@ -58,7 +58,8 @@ are not biologically meaningful. Other non range resident tracks might be left o
 [Errors and null handling](#errors-and-null-handling)).
 
 ### Input type
-`ctmm mdl wth dt`: a list with two elements:
+`ctmm mdl wth dt`: a list with two elements, as produced by the *Fit a
+Continuous-Time Movement Model (ctmm)* App:
 
 1. `model`: a list containing the selected `ctmm` model for each animal.
 2. `data`: the tracking data (an object of type `telemetry.list`).
