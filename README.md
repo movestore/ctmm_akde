@@ -36,7 +36,7 @@ This App is part of a `ctmm` Workflow. You must run the *Fit a
 Continuous-Time Movement Model (ctmm)* App before this one, as its output is
 necessary to calculate the AKDE estimates.
 
-Find in this [cheat-sheet][ctmm_cheat_sheet.pdf] several examples of different types of
+Find in this [cheat-sheet](ctmm_cheat_sheet.pdf) several examples of different types of
 movement tracks and how to determine which tracks are range resident and which are not range resident.
 
 See the [ctmm vignette on AKDEs][1] for more information on interpreting the
