@@ -1,23 +1,22 @@
-# Autocorrelated Kernel Density Estimate (aKDE)
+# Autocorrelated Kernel Density Estimate (AKDE)
 
 MoveApps
 
 GitHub repository: https://github.com/movestore/ctmm_akde
 
 <p align="center">
-  <img alt="Interactive map of the aKDE home ranges of six animals" src="readme_thumbnail.png" width="700">
+  <img alt="Interactive map of the AKDE home ranges of six animals" src="readme_thumbnail.png" width="700">
 </p>
 
 ## Description
-Use a fitted continuous-time movement model (CTMM) to estimate the home
-ranges of a set of tracked animals using autocorrelated kernel density
-estimation (aKDE) at one or more isopleth levels.
+Estimate the home ranges of a set of tracked animals using autocorrelated kernel density
+estimation (AKDE) at one or more isopleth levels.
 
 ## Documentation
 Autocorrelated kernel density estimates (aKDEs) are estimates of the range
 distribution of range-resident animals. Unlike conventional kernel density
 estimates, they take into account the autocorrelation of tracking data, using
-the CTMM fitted to each animal.
+the continuous-time movement model (CTMM) fitted to each animal.
 
 This App calculates one utilization distribution (UD) per animal in the input
 data. It then derives the contours for the provided isopleth levels from each
@@ -35,9 +34,12 @@ The UDs are also passed on to the next App in the Workflow.
 
 This App is part of a `ctmm` Workflow. You must run the *Fit a
 Continuous-Time Movement Model (ctmm)* App before this one, as its output is
-necessary to calculate the aKDE estimates.
+necessary to calculate the AKDE estimates.
 
-See the [ctmm vignette on aKDEs][1] for more information on interpreting the
+Find in this [cheat-sheet][ctmm_cheat_sheet.pdf] several examples of different types of
+movement tracks and how to determine which tracks are range resident and which are not range resident.
+
+See the [ctmm vignette on AKDEs][1] for more information on interpreting the
 home range estimates.
 
 [1]: https://cran.r-project.org/web/packages/ctmm/vignettes/akde.html
@@ -49,12 +51,14 @@ behavior.
 
 #### Required data properties
 This App is only applicable to data that reflect range-resident behavior. Use
-the *Variogram* App to evaluate whether this property holds for your data.
-Animals whose movement model is not range-resident are left out (see
+the *Variogram*  and *Color Locations By Time Related Variables* Apps 
+to evaluate whether this property holds for your data.
+Animals whose movement model is not range-resident might produce results, but these 
+are not biologically meaningful. Other non range resident tracks might be left out (see
 [Errors and null handling](#errors-and-null-handling)).
 
 ### Input type
-`ctmm model with data`: a list with two elements:
+`ctmm mdl wth dt`: a list with two elements:
 
 1. `model`: a list containing the selected `ctmm` model for each animal.
 2. `data`: the tracking data (an object of type `telemetry.list`).
@@ -63,7 +67,7 @@ Animals whose movement model is not range-resident are left out (see
 `ctmm ud with data`: a list with three elements:
 
 1. `model`: the list of `ctmm` models from the input.
-2. `uds`: a list containing the aKDE UD (an object of class `UD`) for each
+2. `uds`: a list containing the AKDE UD (an object of class `UD`) for each
    animal.
 3. `data`: the tracking data from the input (an object of type
    `telemetry.list`).
@@ -103,14 +107,12 @@ columns:
     `high` (the bounds of its confidence interval).
   - `name`: the contour name given by `ctmm`, e.g. "Cilla 95% est".
 
-The coordinates are in the local map projection that ctmm uses for the
-tracking data.
+If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
 
 `uds.zip`: a zip archive with one GeoTIFF file per animal (`<animal>.tif`)
 containing its UD on a raster grid. Each cell's value is the probability that
 the animal will be found within the contour line passing through that cell.
-The coordinates are in the local map projection that ctmm uses for the
-tracking data.
+If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
 
 ### Settings
 **Isopleth level(s) (`isopleth_levels`):** The desired home range coverage
@@ -129,7 +131,7 @@ easier to see when the error circles are large. By default location error is
 shown, if available.
 
 ### Changes in output data
-The App adds the aKDE UD of each animal to the input data (see
+The App adds the AKDE UD of each animal to the input data (see
 [Output type](#output-type)). The models and tracking data remain unchanged,
 except that animals without a home range estimate are removed from all three
 elements of the output (see [Errors and null handling](#errors-and-null-handling)).
@@ -141,7 +143,7 @@ that names the invalid value(s). A common mistake is to enter a percentage
 instead of a proportion (e.g. 95 instead of 0.95) or to separate values with
 something other than commas (e.g. spaces).
 
-**Animals without a home range estimate:** aKDE is not defined for animals
+**Animals without a home range estimate:** AKDE is not defined for animals
 whose movement model is not range-resident, or whose track is too short to
 cover the range (the model then has no area degrees of freedom). These
 animals are left out of all artefacts and of the output passed to the next
@@ -171,7 +173,7 @@ output polygons.
 On the map only, the contour coordinates are rounded to about 1 m to keep the
 HTML file small. The GeoPackage keeps the full precision.
 
-The aKDE method is described in Fleming, C. H., Fagan, W. F., Mueller, T.,
+The AKDE method is described in Fleming, C. H., Fagan, W. F., Mueller, T.,
 Olson, K. A., Leimgruber, P., & Calabrese, J. M. (2015). Rigorous home range
 estimation with movement data: A new autocorrelated kernel density estimator.
 *Ecology*, 96(5), 1182–1188. https://doi.org/10.1890/14-2010.1
