@@ -9,18 +9,18 @@ GitHub repository: https://github.com/movestore/ctmm_akde
 </p>
 
 ## Description
-Estimate the range distributions (home ranges) of a set of tracked animals using autocorrelated kernel density
-estimation (AKDE) at one or more isopleth levels.
+Estimate the range distributions (home ranges) of a set of tracked animals using
+autocorrelated kernel density estimation (AKDE) at one or more isopleth levels.
 
 ## Documentation
-Autocorrelated kernel density estimates (aKDEs) are estimates of the range
+Autocorrelated kernel density estimates (AKDEs) are estimates of the range
 distribution of range-resident animals. Unlike conventional kernel density
 estimates, they take into account the autocorrelation of tracking data, using
 the continuous-time movement model (CTMM) fitted to each animal.
 
 This App calculates one utilization distribution (UD) per animal in the input
 data. It then derives the contours for the provided isopleth levels from each
-of those distributions, along with its 95% confidence interval. These results
+of those distributions, along with their 95% confidence intervals. These results
 are provided in several forms:
 
 - an interactive map of the home ranges of all animals on a basemap
@@ -36,8 +36,10 @@ This App is part of a `ctmm` Workflow. You must run the *Fit a
 Continuous-Time Movement Model (ctmm)* App before this one, as its output is
 necessary to calculate the AKDE estimates.
 
-Find in this [cheat-sheet](ctmm_cheat_sheet.pdf) several examples of different types of
-movement tracks and how to determine which tracks are range resident and which are not range resident.
+AKDEs are relevant only for animals that show range-resident behavior. See
+the [CTMM cheat-sheet](ctmm_cheat_sheet.pdf) for several examples of
+different types of movement tracks and guidance on how to determine whether a
+track is range-resident or not.
 
 See the [ctmm vignette on AKDEs][1] for more information on interpreting the
 home range estimates.
@@ -51,11 +53,12 @@ behavior.
 
 #### Required data properties
 This App is only applicable to data that reflect range-resident behavior. Use
-the *Variogram*  and *Color Locations By Time Related Variables* Apps 
-to evaluate whether this property holds for your data.
-Animals whose movement model is not range-resident might produce results, but these 
-are not biologically meaningful. Other non range resident tracks might be left out (see
-[Errors and null handling](#errors-and-null-handling)).
+the *Variogram* and *Color Locations By Time Related Variables* Apps to
+evaluate whether this property holds for your data. Animals that do not truly
+show range-resident behavior may still be fitted with a range-resident model and
+produce results, but these are not biologically meaningful. Animals whose fitted
+model is not range-resident are left out (see [Errors and null
+handling](#errors-and-null-handling)).
 
 ### Input type
 `ctmm mdl wth dt`: a list with two elements, as produced by the *Fit a
@@ -79,15 +82,15 @@ in the **Isopleth level(s)** setting. The confidence intervals are always 95%
 confidence intervals.
 
 `akde_map.html`: an interactive map of the home ranges of all animals, as a
-single HTML file that can be opened in a web browser. The map shows each animal's
-home range and 95% confidence interval contours for each of the requested
-isopleth levels.
+single HTML file that can be opened in a web browser. The map shows each
+animal's home range and 95% confidence interval contours for each of the
+requested isopleth levels.
 
 `akde_plots.pdf`: static plots of the home ranges, including an overall plot
 with all animals as well as plots for each animal individually. If **Show
 location error in plots** is checked, then points will be sized relative to
 their location error (if the data contain location error information).
-Otherwise, points will be drawn a single consistent size.
+Otherwise, points will be drawn at the same size.
 
 `akde_summary.csv`: the estimated home range area (and 95% confidence interval)
 of each animal at each isopleth level. It contains the following columns:
@@ -108,12 +111,14 @@ columns:
     `high` (the bounds of its confidence interval).
   - `name`: the contour name given by `ctmm`, e.g. "Cilla 95% est".
 
-If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
-
 `uds.zip`: a zip archive with one GeoTIFF file per animal (`<animal>.tif`)
 containing its UD on a raster grid. Each cell's value is the probability that
 the animal will be found within the contour line passing through that cell.
-If the input data are in geographic coordinates (lat/lon), than the AKDE coordinates are in a two-point equidistant projection (PROJ: +proj=tpeqd) centered on the data. If the input data are projected, the results maintain the input projection.
+
+If the input data are in geographic coordinates (lat/lon), then the contours in
+`homerange.gpkg` and the rasters in `uds.zip` are in a two-point equidistant
+projection (PROJ: `+proj=tpeqd`) centered on the data. If the input data are
+projected, both keep the input projection.
 
 ### Settings
 **Isopleth level(s) (`isopleth_levels`):** The desired home range coverage
@@ -132,10 +137,10 @@ easier to see when the error circles are large. By default location error is
 shown, if available.
 
 ### Changes in output data
-The App adds the AKDE UD of each animal to the input data (see
-[Output type](#output-type)). The models and tracking data remain unchanged,
-except that animals without a home range estimate are removed from all three
-elements of the output (see [Errors and null handling](#errors-and-null-handling)).
+The App adds the AKDE UD of each animal to the input data (see [Output
+type](#output-type)). The models and tracking data remain unchanged, except that
+animals without a home range estimate are removed from all three elements of the
+output (see [Errors and null handling](#errors-and-null-handling)).
 
 ### Errors and null handling
 **Setting `Isopleth level(s)`:** If the setting is empty, or if any value is
@@ -153,7 +158,7 @@ you if any animals have been removed in this way. If all animals are removed,
 the App stops with an error.
 
 **Many isopleth levels:** Plots and maps become hard to read with many
-levels, as the contours of nearby levels overlap and their colours become
+levels, as the contours of nearby levels overlap and their colors become
 similar. Two or three levels are recommended.
 
 ### Technical details
