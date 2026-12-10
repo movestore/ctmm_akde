@@ -61,20 +61,20 @@ model is not range-resident are left out (see [Errors and null
 handling](#errors-and-null-handling)).
 
 ### Input type
-`ctmm mdl wth dt`: a list with two elements, as produced by the *Fit a
+`ctmm-model`: a list with two elements, as produced by the *Fit a
 Continuous-Time Movement Model (ctmm)* App:
 
 1. `model`: a list containing the selected `ctmm` model for each animal.
-2. `data`: the tracking data (an object of type `telemetry.list`).
+2. `data`: the tracking data (an object of type `ctmm-telemetry-list`).
 
 ### Output type
-`ctmm ud with data`: a list with three elements:
+`ctmm-range-dist`: a list with three elements:
 
 1. `model`: the list of `ctmm` models from the input.
 2. `uds`: a list containing the AKDE UD (an object of class `UD`) for each
    animal.
 3. `data`: the tracking data from the input (an object of type
-   `telemetry.list`).
+   `ctmm-telemetry-list`).
 
 ### Artefacts
 The contours, areas, plots and map are created for each isopleth level given
